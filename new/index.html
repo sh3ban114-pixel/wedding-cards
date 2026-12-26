@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تجهيز دعوة جديدة</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main class="panel builder">
+<div class="orn">✦</div>
+<h1>دعوة جديدة</h1>
+<ol>
+<li>انسخ الطلب، والصقه في ChatGPT مع صورة الكرت.</li>
+<li>الصق رده هنا وراجع البيانات مع الكرت.</li>
+<li>عاين الدعوة، ثم نزّل الملفات وارفعها إلى GitHub.</li>
+</ol>
+<pre id="prompt">اقرأ كرت الدعوة المرفق واستخرج بياناته فقط. لا تنشئ موقعًا ولا صورًا ولا تكتب شرحًا.
+أرجع JSON واحدًا بهذه الحقول، واترك غير الموجود فارغًا "" ولا تخمّن:
+{
+  "slug": "اسم العريس بحروف إنجليزية صغيرة دون مسافات",
+  "family": "العنوان مثل: أفراح آل فلان",
+  "groom": "الاسم الأول للعريس",
+  "groomSurname": "بقية اسم العريس",
+  "father": "اسم الداعي",
+  "inviteText": "نص الدعوة في سطر واحد قصير",
+  "dayHijri": "التاريخ الهجري دون اسم اليوم",
+  "dayGregorian": "التاريخ الميلادي دون اسم اليوم",
+  "startsAt": "YYYY-MM-DDTHH:MM أو YYYY-MM-DD إذا لم يُذكر الوقت",
+  "venue": "القاعة",
+  "city": "المدينة",
+  "map": "",
+  "phone": "",
+  "blessing": "عبارة الختام"
+}
+انسخ الأسماء كما هي حرفيًا، واكتب بعد JSON أي كلمة لم تكن واضحة.</pre>
+<button id="copy" class="outline">نسخ الطلب</button>
+<form id="paste">
+<label>رد ChatGPT<textarea class="code" name="json" required spellcheck="false" placeholder='{ "slug": "saad", ... }'></textarea></label>
+<button class="gold">قراءة البيانات</button>
+</form>
+<form id="fields" hidden>
+<div id="inputs"></div>
+<label>صورة العريس <small>اختياري — بإذن صاحبها</small><input id="photo" type="file" accept="image/*"></label>
+<p class="hint" id="weekday"></p>
+<div class="problems" id="problems" role="status"></div>
+<button type="button" id="preview" class="outline">معاينة الدعوة</button>
+<button class="gold">تنزيل الملفات</button>
+</form>
+<section id="done" hidden>
+<ol>
+<li><a id="upload" target="_blank" rel="noreferrer"><u>افتح مجلد العريس في GitHub</u></a>، واسحب إليه الملفات التي نزلت، ثم Commit changes. يجب أن يكون اسم الملف <b>data.json</b> بالضبط.</li>
+<li>في Supabase: Authentication ← Add user، والبريد <b dir="ltr" id="email"></b> مع كلمة مرور تختارها.</li>
+<li>في SQL Editor شغّل: <b dir="ltr" id="sql"></b></li>
+<li>رابط الضيوف: <b dir="ltr" id="link"></b></li>
+</ol>
+</section>
+<p id="status" role="status"></p>
+</main>
+<script src="../js/config.js"></script>
+<script src="../js/card.js"></script>
+<script src="../js/new.js"></script>
+</body>
+</html>
