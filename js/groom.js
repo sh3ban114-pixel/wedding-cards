@@ -5,7 +5,7 @@
   // Supabase يشترط صيغة بريد، فنكمل اسم الدخول بنطاق محجوز لا يستقبل رسائل
   function account(name) { return name.includes("@") ? name : name + "@groom.invalid"; }
   var back = "?g=" + window.card.slug;
-  document.querySelector(".back").href = "../" + back;
+  document.querySelector(".home-link").href = "../" + back;
   $("#memories").href = "../memories/" + back;
   var FIELDS = ["day", "venue", "map", "startsAt", "program"];
 

@@ -194,7 +194,13 @@
   }
 
   // يعكس تفاصيل الحفل الحالية على الصفحة المفتوحة
+  // رابط الذكرى يظهر من ظهر اليوم التالي للزواج بتوقيت مكة
+  function showMemories() {
+    var noon = Date.parse(String(info.startsAt || "").slice(0, 10) + "T12:00:00+03:00");
+    $(".memories-link").hidden = !(Date.now() >= noon + 864e5);
+  }
   function applyInfo() {
+    showMemories();
     if (!opened) return;
     PIECES.forEach(function (p) {
       var el = $('[data-piece="' + p[0] + '"]');
@@ -304,6 +310,8 @@
     $(".film-title h1").textContent = data.family || [data.groom, data.groomSurname].filter(Boolean).join(" ");
     $(".drifting-signature").textContent = data.groom;
     $(".private-link").href = "groom/?g=" + window.card.slug;
+    $(".memories-link").href = "memories/?g=" + window.card.slug;
+    showMemories();
     $(".scene").classList.add("ready");
     if (window.card.preview || !window.inviteApi.ready()) return;
     // تعديلات العريس من لوحته لها الأولوية

@@ -2,7 +2,7 @@
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
   var form = $("#unlock"), book = $("#book"), status = $("#status");
-  $(".back").href = "../?g=" + window.card.slug;
+  $(".home-link").href = "../?g=" + window.card.slug;
   function el(tag, text) { var n = document.createElement(tag); n.textContent = text; return n; }
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
