@@ -31,3 +31,4 @@ div.family-mark{width:92%;text-align:center;color:#f3dfae;font:700 clamp(24px,4.
 .builder .problems{color:#9b2c1f;text-align:right;line-height:1.9}
 .ink-venue .words span{white-space:normal;text-wrap:balance}
 .panel.builder>h1{width:auto;margin-inline:auto;text-align:center}
+.memories-link{left:auto;right:clamp(16px,4vw,54px)}.memories-link[hidden]{display:none}
