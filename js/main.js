@@ -193,12 +193,15 @@
     card.querySelectorAll(".art-piece").forEach(function (el) { el.classList.add("awaiting"); io.observe(el); });
   }
 
-  // يعكس تفاصيل الحفل الحالية على الصفحة المفتوحة
-  // رابط الذكرى يظهر من ظهر اليوم التالي للزواج بتوقيت مكة
+  // من ظهر اليوم التالي للزواج بتوقيت مكة تتحول الدعوة إلى ذكرى:
+  // يختفي ما عليه data-before ويظهر ما عليه data-after
   function showMemories() {
     var noon = Date.parse(String(info.startsAt || "").slice(0, 10) + "T12:00:00+03:00");
-    $(".memories-link").hidden = !(Date.now() >= noon + 864e5);
+    var over = Date.now() >= noon + 864e5;
+    document.querySelectorAll("[data-after]").forEach(function (n) { n.hidden = !over; });
+    document.querySelectorAll("[data-before]").forEach(function (n) { n.hidden = over; });
   }
+  // يعكس تفاصيل الحفل الحالية على الصفحة المفتوحة
   function applyInfo() {
     showMemories();
     if (!opened) return;
@@ -294,6 +297,7 @@
     each("[data-text=family]", function (n) { n.textContent = CARD.family || ""; });
     each("[data-text=groom]", function (n) { n.textContent = CARD.groom; });
     each("[data-text=surname]", function (n) { n.textContent = CARD.groomSurname || ""; });
+    $(".memories-button").href = "memories/?g=" + window.card.slug;
     $(".invite-art").setAttribute("aria-label", "بطاقة زواج " + full);
     $("#nm").placeholder = "اسمك كما تحب أن يراه " + CARD.groom;
     $("#msg").placeholder = "اكتب كلمة تبقى ذكرى لـ" + CARD.groom + "…";
